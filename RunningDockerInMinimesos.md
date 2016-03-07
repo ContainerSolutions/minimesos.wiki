@@ -2,6 +2,10 @@
 
 Minimesos itself runs in Docker containers and its agents launch Docker containers. This can be supported by using the host's Docker or running Docker _inside_ the Mesos Agent container. Both solutions have pros and cons.
 
+# Current implementation
+
+The current implementation is _Docker outside Docker_
+
 # Docker outside Docker 
 
 Pros
