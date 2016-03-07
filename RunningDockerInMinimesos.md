@@ -21,6 +21,7 @@ Pros
 
 Cons
 
+* Cannot reuse images from Docker host. Require registry container and pushing & pulling images. Pushing be avoided if [Docker Distribution](http://www.github.com/docker/distribution) supports loading images from host on startup
 * Complex Docker image with supervisor which manages agent process and Docker  
 * Developers require a proxy to talk to inner Docker
 
