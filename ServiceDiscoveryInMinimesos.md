@@ -12,10 +12,10 @@ One idea is to add a configuration item with a list of containers that should be
 Config file pseudo code:
 ```
 {
-runBefore: [
-{ "image": "weaveworks/plugin:1.4.5", "env": "etcetera" },
-{ "image": "weaveworks/weaveexec:1.4.5", "env": "etcetera" }
-]
+   runBefore: [
+      { "image": "weaveworks/plugin:1.4.5", "env": "etcetera" },
+      { "image": "weaveworks/weaveexec:1.4.5", "env": "etcetera" }
+   ]
 }
 ```
 
