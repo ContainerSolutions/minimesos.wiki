@@ -1,4 +1,4 @@
-Pros and cons of service discovery using Consul and Weave.
+# Pros and cons of service discovery using Consul and Weave.
 
 I'm requesting feedback on the following idea:
 
@@ -20,3 +20,21 @@ Config file pseudo code:
 ```
 
 What are your thoughts?
+
+# Frank's Feedback
+
+I agree we should keep minimesos core compact yet configurable with before containers. We can make a generic container block that maps on a subclass of `AbstractContainer`. Typically we only have to know the image + tag version and some parameters.
+
+```
+{
+   before {
+      container {
+        "image" = "weaveworks/plugin:1.4.5";
+        "env" = "etcetera"     
+        "command" = "command"
+      }
+   }  
+}
+```
+
+If we have this setup we can support both Consul and Weave. They will run before the minimesos cluster is started
