@@ -51,4 +51,4 @@ Pushing containersol/minimesos:latest docker image to Docker Hub...
 * updateVersion - Prompts user for the next version. Does it's best to supply a smart default
 * commitNewVersion - Commits the version update to your SCM
 
-Minimesos specific tasks are attached to some of these tasks as their dependencies
+Minimesos specific tasks are attached to some of these tasks as their dependencies. Most of these tasks are implemented by executing shell commands
