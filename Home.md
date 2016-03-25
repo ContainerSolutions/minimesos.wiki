@@ -4,4 +4,5 @@ Welcome to the minimesos wiki!
 
 * [[RunningDockerInMinimesos|RunningDockerInMinimesos]]
 * [[ServiceDiscoveryInMinimesos|ServiceDiscoveryInMinimesos]]
+* [[Release Build|ReleaseBuild]]
 
