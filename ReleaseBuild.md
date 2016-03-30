@@ -1,6 +1,6 @@
 In order to release minimesos execute
 ```
-./gradlew release -PgithubAuthToken=<GITHUB AUTHENTICATION TOKEN>
+./gradlew release -PgithubAuthToken=<GITHUB AUTHENTICATION TOKEN> -PawsMinimesosOrgApiKey=<AWS API KEY for minimesos.org update>
 ```
 , where `<GITHUB AUTHENTICATION TOKEN>` is GitHub authentication token, which is used to create new release
 
