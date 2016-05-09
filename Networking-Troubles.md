@@ -1,6 +1,6 @@
 Currently minimesos has a few bugs related to networking
 
-Because the Agent runs in BRIDGE mode, it uses a different network stack than Docker executors that run in HOST mode. This causes some subtle bugs.
+Because the Agent runs in BRIDGE mode, it uses a different network stack than Docker executors that run in HOST mode. This causes some subtle bugs like https://github.com/ContainerSolutions/minimesos/issues/401
 
 There are several ways to solve this problem:
 
