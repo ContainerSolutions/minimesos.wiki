@@ -2,8 +2,8 @@
 
 Add the following properties to `~/.gradle/gradle.properties`
 
-* githubAuthToken
-* awsMinimiesosOrgApiKey
+* `githubAuthToken`
+* `awsMinimiesosOrgApiKey`
 
 The `githubAuthToken` value is used to create Github releases and tags. The `awsMinimesosOrgApiKey` is an API KEY for triggering a minimesos.org update build on AWS.
 
