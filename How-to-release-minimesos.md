@@ -1,39 +1,57 @@
-In order to release minimesos execute
+# How to release minimesos
+
+##  Configure your machine
+
+Add the following properties to `~/.gradle/gradle.properties`
+
+* githubAuthToken
+* awsMinimiesosOrgApiKey
+
+The `githubAuthToken` value is used to create Github releases and tags. The `awsMinimesosOrgApiKey` is an API KEY for triggering a minimesos.org update build on AWS.
+
+## Build & Smoke test
+
+Do a build, copy `minimesos` to a temporary folder and test if you init, up and destroy a cluster.
+
+## Release task
+
+To release run the following command
+
 ```
-./gradlew release -PgithubAuthToken=<GITHUB AUTHENTICATION TOKEN> -PawsMinimesosOrgApiKey=<AWS API KEY for minimesos.org update>
+$ ./gradlew release
 ```
-, where 
-* `<GITHUB AUTHENTICATION TOKEN>` is GitHub authentication token, which is used to create new release, and
-* `<AWS API KEY for minimesos.org update>` is API KEY for triggering minimesos.org update build on AWS
 
-**Settings**
+This task performs the following actions
 
-* Next version of the project (the version, which will be used by the release build) should be written in `gradle.properties` file. 
-* Between two releases, content of `bin/minimesos` refers to `latest` image of minimesos
+### Commit
 
-**Changes in GIT content**
-
-`./gradlew release` will result is two GIT commits:
+This will perform two git commits:
 
 ![image](https://cloud.githubusercontent.com/assets/4749332/13992401/40724c52-f11c-11e5-8479-00787a784eeb.png)
 
-The first commit updates `bin/minimesos` script
+The first commit updates the `bin/minimesos` script
 
 ![image](https://cloud.githubusercontent.com/assets/4749332/13992481/8dca20ba-f11c-11e5-9106-18744147045c.png)
+
+### Increment version
+
+The release build writes the next version of the project to `gradle.properties` in the root of the minimesos repository.
+
+### Tag
 
 After that the code is tagged. The second commit happens after the code is tagged and it reverts update in `bin/minimesos` and sets new version in `gradle.properties`
 
 ![image](https://cloud.githubusercontent.com/assets/4749332/13992533/be9ae760-f11c-11e5-88d5-65daeaff41e6.png)
 
-**Other Release Build Updates**
+### Push and tag Docker images
 
-The build also tags and pushes `minimesos` image to Docker Hub
+The release task also tags and pushes `minimesos` image to Docker Hub
 ```
 Pushing containersol/minimesos:0.9.2 docker image to Docker Hub...
 Pushing containersol/minimesos:latest docker image to Docker Hub...
 ```
 
-**Implementation Details**
+## Implementation Details
 
 `net.researchgate.release` Gradle plugin is used to orchestrate the build. Applying this plugin adds the following tasks (in the order of their execution)
 
@@ -53,4 +71,4 @@ Pushing containersol/minimesos:latest docker image to Docker Hub...
 * updateVersion - Prompts user for the next version. Does it's best to supply a smart default
 * commitNewVersion - Commits the version update to your SCM
 
-Minimesos specific tasks are attached to some of these tasks as their dependencies. Most of these tasks are implemented by executing shell commands
+Specific tasks are attached to some of these tasks as their dependencies. Most of these tasks are implemented by executing shell commands.
