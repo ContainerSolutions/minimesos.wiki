@@ -1,5 +1,3 @@
-# How to release minimesos
-
 ##  Configure your machine
 
 Add the following properties to `~/.gradle/gradle.properties`
